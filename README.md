@@ -5,12 +5,14 @@ like, and put it straight into
 [Casual Character Chat](https://github.com/MyDeep455/casual-character-chat-app) — no file to save and
 no import dialog to go through.
 
-### ▶ [Open it](https://MyDeep455.github.io/roleplay-card-converter/)
+### ▶ [Open it](https://casual-character-chat.vercel.app/card-converter/)
 
 Nothing to install, nothing to sign up for. It runs entirely in your browser.
 
-> Formerly the *Roleplay Card Converter*. The address is unchanged, so existing links and the button
-> inside Casual Character Chat keep working.
+> Formerly the *Roleplay Card Converter*. The hosted tool is now part of Casual Character Chat: it
+> ships inside the app (`card-converter/`) and its proxy runs on the app's own backend, so the whole
+> thing is one site and one Render service. The old GitHub Pages address forwards there, so existing
+> links and older copies of the app keep working. This repo remains for running the tool locally.
 
 ---
 
@@ -250,8 +252,10 @@ plainly rather than failing oddly. For a lot of people that is enough — stop h
 
 Only needed to switch that last feature on for your visitors.
 
-1. On [Render](https://render.com), **New → Blueprint**, point it at your repo. `render.yaml` sets
-   everything up; there is no build step and no environment variable to configure.
+1. On [Render](https://render.com), **New → Web Service**, point it at your repo, leave the build
+   command empty and set the start command to `node proxy.js`. There is no environment variable to
+   configure. (The official hosted copy does not do this: its proxy is part of Casual Character
+   Chat's backend, so it is not a second service on the account.)
 2. Copy the URL it gives you (`https://something.onrender.com`).
 3. Paste it into `js/config.js`:
 
@@ -366,7 +370,6 @@ js/app.js                  UI wiring, the search panel, and the conversion pipel
 js/ccc-link.js             handing converted cards to Casual Character Chat
 
 proxy.js                   serves the tool + proxies the one blocked endpoint, zero dependencies
-render.yaml                one-click deploy of the above
 start.sh                   macOS/Linux launcher
 Start Card Converter.vbs   Windows launcher
 install-autostart.cmd      optional: run the server at Windows login

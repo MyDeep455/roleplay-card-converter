@@ -2,6 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>
+  // The hosted tool moved into Casual Character Chat itself, so the app is one
+  // site and one Render service instead of two. GitHub Pages only forwards now,
+  // for the copies of the app that still carry this address - downloaded ones
+  // keep it forever. The hash is the app's origin and token (see ccc-link.js)
+  // and the tab keeps its opener across the hop, so a launch still connects.
+  // Running the tool locally is untouched: only a *.github.io page forwards.
+  if (/\.github\.io$/i.test(location.hostname)) {
+    document.documentElement.style.display = 'none';
+    location.replace('https://casual-character-chat.vercel.app/card-converter/' + location.hash);
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Character Card Browser</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b7fff'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />

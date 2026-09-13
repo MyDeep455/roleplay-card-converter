@@ -26,7 +26,9 @@
  * because then the proxy is already on the same origin as the page.
  * ========================================================================= */
 
-export const HOSTED_PROXY = 'https://ccc-card-converter.onrender.com';
+// Casual Character Chat's own backend, which answers /health and /proxy since
+// the separate ccc-card-converter service was folded into it.
+export const HOSTED_PROXY = 'https://ccc-public-proxy.onrender.com';
 
 /* -------------------------------------------------------------------------
  * Where Casual Character Chat lives.
