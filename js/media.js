@@ -12,12 +12,12 @@
  *    same in IndexedDB as one imported by hand.
  * ========================================================================= */
 
-// Matches the app: quality 0.80, gallery pictures capped at 1600px.
+// Matches the app: quality 0.95, gallery pictures capped at 1600px.
 // Avatars are capped at 1024 here because bulk runs pull hundreds of them
 // and a card PNG is often 1024x1536 to begin with.
 const AVATAR_MAX_SIDE = 1024;
 const GALLERY_MAX_SIDE = 1600;
-const WEBP_QUALITY = 0.80;
+const WEBP_QUALITY = 0.95;
 
 /* ---------- PNG character-card extraction ---------- */
 
