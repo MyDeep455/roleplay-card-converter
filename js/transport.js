@@ -99,12 +99,17 @@ function resolveProxies() {
 // connection, a sleeping host, a DNS miss - costs a network round trip or more.
 // The gap is large enough that a generous threshold still separates them.
 const BLOCKED_MS = 400;
+
+// Not /health: EasyPrivacy blocks "||onrender.com/health", and with it every ad
+// blocker and tracker filter built on that list. The proxy still answers
+// /health for older copies of this page.
+const CHECK_PATH = '/card-proxy';
 let proxyBlocked = false;
 
 async function isOurProxy(base, timeoutMs, watchBlocked = false) {
   const started = Date.now();
   try {
-    const res = await fetch(`${base}/health`, { signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetch(`${base}${CHECK_PATH}`, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return false;
     const body = await res.json();
     return body && body.service === 'roleplay-card-converter-proxy';

@@ -239,7 +239,9 @@ const server = http.createServer((req, res) => {
 
   const here = new URL(req.url, `http://${HOST}:${PORT}`);
 
-  if (here.pathname === '/health') {
+  // /card-proxy is what the page asks for; /health is the older address, which
+  // EasyPrivacy blocks on onrender.com.
+  if (here.pathname === '/card-proxy' || here.pathname === '/health') {
     // `service` is the fixed identity string the page checks for - it must not
     // change. The rest is diagnostics: with two deployments answering on two
     // hostnames, an identical reply from both makes it impossible to tell which
